@@ -1,0 +1,1118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <title>WOLF LABS | The Daily Vlog (A1)</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <!-- Fonts: Outfit (Social UI), Nunito (Body) & Caveat (Handwriting) -->
+    <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Nunito:wght@400;600;700;800&family=Outfit:wght@400;500;600;700;900&display=swap" rel="stylesheet">
+    
+    <style>
+        /* === THE DAILY VLOG (SOCIAL MEDIA THEME) === */
+        :root {
+            --bg-main: #F8FAFC;        /* Very light slate */
+            --card-white: #FFFFFF;     /* Pure white */
+            --accent-blue: #3B82F6;    /* Social Blue (Primary action) */
+            --accent-pink: #EC4899;    /* Social Pink (Likes/Alerts) */
+            --accent-purple: #8B5CF6;  /* Social Purple (Stories/Gradients) */
+            --text-dark: #0F172A;      /* Slate 900 */
+            --text-muted: #64748B;     /* Slate 500 */
+            --shadow-soft: rgba(0, 0, 0, 0.04);
+            --shadow-glow: rgba(59, 130, 246, 0.15);
+        }
+
+        body { 
+            font-family: 'Nunito', sans-serif; 
+            background-color: var(--bg-main);
+            color: var(--text-dark);
+            overflow: hidden;
+            -webkit-tap-highlight-color: transparent;
+            /* Vibrant Social Gradient Blobs */
+            background-image: 
+                radial-gradient(at 0% 0%, rgba(236, 72, 153, 0.08) 0px, transparent 50%),
+                radial-gradient(at 100% 0%, rgba(59, 130, 246, 0.08) 0px, transparent 50%),
+                radial-gradient(at 100% 100%, rgba(139, 92, 246, 0.08) 0px, transparent 50%),
+                radial-gradient(at 0% 100%, rgba(250, 204, 21, 0.05) 0px, transparent 50%);
+        }
+
+        h1, h2, h3, .font-social { font-family: 'Outfit', sans-serif; }
+        .font-handwriting { font-family: 'Caveat', cursive; font-size: 1.25em; }
+
+        /* HUD TOP */
+        #hud-top {
+            position: fixed; top: 0; left: 0; right: 0; padding: 15px 30px;
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid rgba(0,0,0,0.05);
+            z-index: 1000;
+        }
+
+        .hud-bar-container { width: 120px; height: 6px; background: rgba(0,0,0,0.05); border-radius: 10px; overflow: hidden; }
+        .hud-bar-fill { height: 100%; transition: width 0.6s cubic-bezier(0.4, 0, 0.2, 1); border-radius: 10px; }
+
+        /* CONTENT ARENA */
+        #mission-arena { height: 100vh; padding-bottom: 120px; }
+
+        /* SOCIAL CARDS */
+        .social-card {
+            background-color: var(--card-white);
+            border-radius: 32px;
+            padding: 2.5rem;
+            box-shadow: 0 20px 40px var(--shadow-soft), 0 1px 3px rgba(0,0,0,0.02);
+            position: relative;
+            transition: all 0.3s ease;
+            border: 1px solid rgba(0,0,0,0.03);
+        }
+
+        /* FOLLOW UP BOXES */
+        .follow-up-box {
+            background-color: #F0F9FF;
+            border-radius: 20px;
+            border: 1px solid #E0F2FE;
+        }
+
+        /* BUTTONS */
+        .btn-blue {
+            background: linear-gradient(135deg, #60A5FA, #3B82F6); color: white; border-radius: 100px;
+            font-family: 'Outfit', sans-serif; font-weight: 700; text-transform: uppercase;
+            letter-spacing: 0.05em; transition: all 0.3s ease; border: none; cursor: pointer;
+            box-shadow: 0 8px 20px rgba(59, 130, 246, 0.3);
+        }
+        .btn-blue:hover { transform: translateY(-3px); box-shadow: 0 12px 25px rgba(59, 130, 246, 0.4); }
+        .btn-blue:active { transform: scale(0.96); }
+
+        .btn-pink {
+            background: linear-gradient(135deg, #F472B6, #EC4899); color: white; border-radius: 100px;
+            font-family: 'Outfit', sans-serif; font-weight: 700; text-transform: uppercase;
+            letter-spacing: 0.05em; transition: all 0.3s ease; border: none; cursor: pointer;
+            box-shadow: 0 8px 20px rgba(236, 72, 153, 0.3);
+        }
+        .btn-pink:hover { transform: translateY(-3px); box-shadow: 0 12px 25px rgba(236, 72, 153, 0.4); }
+        .btn-pink:active { transform: scale(0.96); }
+
+        .btn-outline {
+            background: white; border: 2px solid #E2E8F0; color: var(--text-dark); border-radius: 100px;
+            font-family: 'Outfit', sans-serif; font-weight: 700; text-transform: uppercase;
+            letter-spacing: 0.05em; transition: all 0.2s ease; cursor: pointer;
+        }
+        .btn-outline:hover { background: #F8FAFC; border-color: #CBD5E1; transform: translateY(-2px); }
+
+        /* SLIDER */
+        input[type=range].cute-slider { -webkit-appearance: none; width: 100%; background: transparent; }
+        input[type=range].cute-slider:focus { outline: none; }
+        input[type=range].cute-slider::-webkit-slider-runnable-track { width: 100%; height: 12px; cursor: pointer; background: #E2E8F0; border-radius: 12px; }
+        input[type=range].cute-slider::-webkit-slider-thumb { -webkit-appearance: none; height: 36px; width: 36px; border-radius: 50%; background: var(--accent-blue); cursor: pointer; margin-top: -12px; box-shadow: 0 4px 15px rgba(59, 130, 246, 0.4); border: 4px solid white; transition: transform 0.2s; }
+        input[type=range].cute-slider::-webkit-slider-thumb:hover { transform: scale(1.2); }
+
+        /* VLOG POSTS (Feed) */
+        .vlog-post { background: white; border-radius: 32px; overflow: hidden; box-shadow: 0 15px 35px var(--shadow-soft); border: 1px solid #F1F5F9; transition: transform 0.3s; }
+        .vlog-post:hover { transform: translateY(-5px); box-shadow: 0 20px 40px rgba(0,0,0,0.08); }
+        .vlog-image { width: 100%; aspect-ratio: 4/3; background: linear-gradient(135deg, #F8FAFC, #F1F5F9); display: flex; align-items: center; justify-content: center; font-size: 6rem; position: relative; overflow: hidden;}
+        .vlog-image::after { content: ''; position: absolute; inset: 0; background: linear-gradient(to top, rgba(0,0,0,0.1), transparent 30%); }
+
+        /* SLANG TOOLTIP (Clickable vocab) */
+        .slang-tooltip {
+            position: relative;
+            display: inline-block;
+            cursor: pointer;
+            color: var(--accent-blue);
+            border-bottom: 2px dashed var(--accent-blue);
+            font-weight: 800;
+            transition: all 0.2s;
+        }
+        .slang-tooltip:hover {
+            background-color: rgba(59, 130, 246, 0.1);
+        }
+        .slang-tooltip .tooltip-text {
+            visibility: hidden;
+            background-color: var(--text-dark);
+            color: #fff;
+            text-align: center;
+            border-radius: 12px;
+            padding: 10px 16px;
+            position: absolute;
+            z-index: 50;
+            bottom: 130%;
+            left: 50%;
+            transform: translateX(-50%);
+            opacity: 0;
+            transition: opacity 0.3s, bottom 0.3s;
+            font-size: 0.9rem;
+            white-space: nowrap;
+            font-weight: 600;
+            font-family: 'Outfit', sans-serif;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+            pointer-events: none;
+        }
+        .slang-tooltip .tooltip-text::after {
+            content: "";
+            position: absolute;
+            top: 100%;
+            left: 50%;
+            margin-left: -6px;
+            border-width: 6px;
+            border-style: solid;
+            border-color: var(--text-dark) transparent transparent transparent;
+        }
+        .slang-tooltip.active .tooltip-text {
+            visibility: visible;
+            opacity: 1;
+            bottom: 140%;
+        }
+
+        /* IG STORIES Q&A (FIXED) */
+        .story-wrapper { background: linear-gradient(45deg, #f09433 0%, #e6683c 25%, #dc2743 50%, #cc2366 75%, #bc1888 100%); padding: 6px; border-radius: 40px; box-shadow: 0 20px 40px rgba(220, 39, 67, 0.3); flex-shrink: 0;}
+        .story-container { background: #111; border-radius: 36px; position: relative; overflow: hidden; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 2rem;}
+        .qa-sticker { background: white; border-radius: 16px; overflow: hidden; box-shadow: 0 10px 25px rgba(0,0,0,0.2); transform: rotate(-2deg); margin-bottom: 2rem; width: 90%; z-index: 10; display: flex; flex-direction: column;}
+        .qa-header { background: linear-gradient(to right, #F97316, #EC4899); color: white; padding: 12px; font-weight: 800; font-family: 'Outfit', sans-serif; font-size: 0.9rem; text-align: center;}
+
+        /* MCQ ROWS */
+        .mcq-row {
+            background: white; border: 2px solid #F1F5F9; border-radius: 20px; transition: all 0.2s ease;
+            cursor: pointer; display: flex; align-items: center; padding: 1.2rem 1.5rem; box-shadow: 0 4px 10px var(--shadow-soft);
+        }
+        .mcq-row:hover:not(.locked-check) { border-color: var(--accent-blue); transform: translateX(8px); background: #F8FAFC; }
+        .mcq-row.correct { background: #EFF6FF; border-color: var(--accent-blue); color: var(--accent-blue); }
+        .mcq-row.wrong { background: #FEF2F2; border-color: #FECACA; color: #EF4444; }
+
+        /* THE TUNER (Switch) */
+        .tuner-checkbox:checked + .tuner-label { background-color: var(--accent-pink); border-color: var(--accent-pink); }
+        .tuner-checkbox:checked + .tuner-label .tuner-knob { transform: translateX(100%); background-color: white; }
+        .tuner-checkbox:not(:checked) + .tuner-label { background-color: var(--accent-blue); border-color: var(--accent-blue); }
+        .tuner-checkbox:not(:checked) + .tuner-label .tuner-knob { background-color: white; }
+
+        /* THE FIXER (Comment Section) */
+        .social-comment { background: white; padding: 1.25rem; border-radius: 20px; box-shadow: 0 4px 15px var(--shadow-soft); border: 1px solid #F1F5F9; display: flex; gap: 1rem; align-items: flex-start; margin-bottom: 1rem; transition: transform 0.2s;}
+        .social-comment:hover { transform: translateX(5px); }
+        .bug-word { color: var(--accent-pink); border-bottom: 2px dashed var(--accent-pink); cursor: pointer; font-weight: bold; transition: all 0.2s; padding: 2px 6px; border-radius: 6px; background: #FDF2F8; }
+        .bug-word:hover { background: #FCE7F3; }
+        .bug-fixed { color: var(--accent-blue); pointer-events: none; font-weight: bold; border-bottom: 2px solid var(--accent-blue); background: transparent; }
+
+        /* WORD BUILDER */
+        .wb-pill { background-color: white; padding: 14px 28px; border-radius: 100px; font-weight: 700; cursor: pointer; transition: all 0.2s; display: inline-block; border: 2px solid #E2E8F0; box-shadow: 0 4px 10px var(--shadow-soft); color: var(--text-dark);}
+        .wb-pill:hover { background-color: var(--accent-blue); color: white; transform: translateY(-4px); border-color: var(--accent-blue); box-shadow: 0 8px 20px rgba(59, 130, 246, 0.3);}
+        .wb-pill.used { opacity: 0; pointer-events: none; transform: scale(0.5); }
+        .wb-dropzone { min-height: 80px; border-bottom: 3px dashed #CBD5E1; display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: center; padding: 15px; width: 100%; max-width: 800px; margin: 0 auto;}
+        .pill-in-zone { background-color: var(--accent-blue); color: white; padding: 14px 28px; border-radius: 100px; font-weight: 700; cursor: default; animation: popIn 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275); box-shadow: 0 6px 15px rgba(59, 130, 246, 0.3);}
+
+        /* BATTERY / FREQUENCY BARS */
+        .freq-bar-bg { width: 100%; height: 16px; background: #E2E8F0; border-radius: 20px; overflow: hidden; }
+        .freq-bar-fill { height: 100%; border-radius: 20px; }
+
+        /* SPEAKING STARTERS */
+        .starter-content { max-height: 0; overflow: hidden; transition: max-height 0.4s ease-out; opacity: 0; }
+        .starter-content.open { max-height: 300px; opacity: 1; margin-top: 1.5rem; }
+
+        /* FOOTER CONSOLE */
+        #nav-console {
+            position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%); width: calc(100% - 48px); max-width: 900px;
+            background: rgba(255, 255, 255, 0.95); backdrop-filter: blur(20px); border: 1px solid rgba(0,0,0,0.05); border-radius: 100px;
+            padding: 12px 30px; z-index: 5000; display: flex; justify-content: space-between; align-items: center; box-shadow: 0 15px 40px rgba(0,0,0,0.08);
+        }
+
+        /* DRAWERS */
+        .drawer { background: #FFFFFF; color: var(--text-dark); border-left: 1px solid #F1F5F9; transform: translateX(100%); transition: transform 0.4s cubic-bezier(0.25, 1, 0.5, 1); z-index: 5100; box-shadow: -20px 0 50px rgba(0,0,0,0.1);}
+        .drawer.active { transform: translateX(0); }
+
+        .fade-in { animation: fadeIn 0.5s ease forwards; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+        @keyframes popIn { 0% { transform: scale(0.8); opacity: 0; } 100% { transform: scale(1); opacity: 1; } }
+
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-thumb { background: #CBD5E1; border-radius: 10px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+
+        /* EFFECTS */
+        #confetti-canvas { position: fixed; inset: 0; pointer-events: none; z-index: 9999; }
+        .shake { animation: shake 0.4s cubic-bezier(.36,.07,.19,.97) both; }
+        @keyframes shake { 10%, 90% { transform: translate3d(-2px, 0, 0); } 20%, 80% { transform: translate3d(3px, 0, 0); } 30%, 50%, 70% { transform: translate3d(-5px, 0, 0); } 40%, 60% { transform: translate3d(5px, 0, 0); } }
+    </style>
+</head>
+<body class="flex flex-col h-screen overflow-hidden text-base">
+
+    <canvas id="confetti-canvas"></canvas>
+
+    <!-- HUD SUPERIOR -->
+    <div id="hud-top" class="hidden justify-between items-center w-full">
+        <div class="flex items-center gap-10">
+            <div class="flex flex-col gap-1">
+                <span class="text-[10px] font-bold text-slate-500 uppercase tracking-widest font-social">Engagement (HP)</span>
+                <div class="hud-bar-container"><div id="hp-bar" class="hud-bar-fill bg-[var(--accent-pink)]" style="width: 100%;"></div></div>
+            </div>
+            <div class="flex flex-col gap-1">
+                <span class="text-[10px] font-bold text-slate-500 uppercase tracking-widest font-social">Followers (XP)</span>
+                <div class="hud-bar-container"><div id="xp-bar" class="hud-bar-fill bg-[var(--accent-blue)]" style="width: 0%;"></div></div>
+            </div>
+        </div>
+        <div class="text-right flex items-center gap-6">
+            <button onclick="toggleTeacherHUD()" class="px-5 py-2 bg-white border border-slate-200 rounded-full text-[10px] uppercase tracking-widest text-[var(--accent-blue)] hover:bg-slate-50 transition-all font-bold shadow-sm font-social"><i class="fas fa-video mr-2"></i>Director</button>
+            <div>
+                <p class="font-social text-xl font-black text-[var(--text-dark)] tracking-wide leading-none uppercase">WOLF LABS</p>
+                <p class="text-[9px] font-bold text-[var(--accent-pink)] tracking-[0.3em] uppercase mt-1 font-social">Level A1 Viral</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- PAINEL PRINCIPAL (CAPA) -->
+    <main id="dashboard" class="flex flex-col items-center relative px-8 pt-16 pb-48 z-10 w-full h-screen overflow-y-auto">
+        <button onclick="toggleFullscreen()" class="absolute top-6 right-8 text-slate-400 hover:text-slate-700 text-2xl z-50" title="Fullscreen"><i class="fas fa-expand"></i></button>
+        <div class="max-w-5xl w-full flex flex-col items-center text-center space-y-8 animate-in fade-in my-auto pb-10">
+            
+            <div class="social-card p-6 mb-6 mt-10 border-t-4 border-[var(--accent-blue)] inline-block">
+                <div class="w-32 h-32 bg-blue-50 rounded-[2rem] flex items-center justify-center overflow-hidden border-2 border-white shadow-inner">
+                    <i class="fas fa-mobile-alt text-6xl text-[var(--accent-blue)]"></i>
+                </div>
+            </div>
+
+            <div class="space-y-4">
+                <p class="text-[var(--accent-pink)] font-bold text-xs tracking-[0.4em] uppercase bg-white px-5 py-2 rounded-full inline-block shadow-sm border border-pink-100 font-social">A Day in the Life 2.0</p>
+                <h1 class="text-6xl md:text-8xl font-black text-[var(--text-dark)] leading-none tracking-tight font-social uppercase">THE DAILY <br> <span class="text-[var(--accent-blue)]">VLOG</span></h1>
+                <p class="text-xl text-[var(--text-muted)] font-medium mt-6 max-w-2xl mx-auto">Master daily routines, adverbs of frequency, and defeat the 3rd person "S" monster like a true influencer.</p>
+            </div>
+            
+            <div class="flex flex-wrap justify-center gap-3 mt-4 font-social">
+                <span class="px-4 py-1.5 bg-white border border-slate-200 text-[10px] font-bold uppercase tracking-widest text-slate-500 rounded-full shadow-sm">Routine Verbs</span>
+                <span class="px-4 py-1.5 bg-blue-50 border border-blue-100 text-[10px] font-bold uppercase tracking-widest text-[var(--accent-blue)] rounded-full">Always & Usually</span>
+                <span class="px-4 py-1.5 bg-pink-50 border border-pink-100 text-[10px] font-bold uppercase tracking-widest text-[var(--accent-pink)] rounded-full">He / She + S</span>
+            </div>
+            
+            <button onclick="startMission()" class="mt-10 btn-blue px-16 py-5 text-lg mb-10">
+                Start Recording
+            </button>
+        </div>
+    </main>
+
+    <!-- ARENA DE CONTEÚDO DA LIÇÃO -->
+    <main id="mission-arena" class="hidden flex-grow flex-col overflow-hidden relative mt-16">
+        <div id="mission-content" class="flex-grow overflow-y-auto px-6 py-12 flex flex-col items-center w-full"></div>
+    </main>
+
+    <!-- CONSOLA DE NAVEGAÇÃO -->
+    <footer id="nav-console" class="hidden flex justify-between items-center w-full font-social">
+        <div class="flex items-center gap-6 w-1/4">
+            <button onclick="goHome()" class="text-slate-400 hover:text-[var(--accent-pink)] transition-colors"><i class="fas fa-power-off text-xl"></i></button>
+            <div class="flex flex-col">
+                <span id="console-title" class="text-[12px] font-black text-[var(--text-dark)] uppercase tracking-widest truncate">A1</span>
+                <span id="console-type" class="text-[9px] font-bold text-[var(--accent-blue)] uppercase tracking-widest">Viral</span>
+            </div>
+        </div>
+        <div class="flex flex-col items-center gap-4 w-1/2">
+            <div class="flex items-center gap-12">
+                <button onclick="prevStep()" class="text-slate-400 hover:text-slate-700 transition-colors"><i class="fas fa-chevron-left text-2xl"></i></button>
+                <span id="console-counter" class="text-[10px] font-bold text-slate-400 tracking-[0.4em] uppercase">POST 01</span>
+                <button onclick="nextStep()" class="text-slate-400 hover:text-[var(--accent-blue)] hover:scale-110 transition-all"><i class="fas fa-chevron-right text-2xl"></i></button>
+            </div>
+            <div class="w-64 h-1.5 bg-slate-200 rounded-full overflow-hidden border border-slate-300">
+                <div id="progress-bar" class="h-full bg-[var(--accent-blue)] transition-all duration-300" style="width: 0%;"></div>
+            </div>
+        </div>
+        <div class="flex items-center justify-end gap-6 w-1/4">
+            <button onclick="toggleWhiteboard()" class="text-slate-400 hover:text-[var(--accent-blue)] transition-colors" title="Scripts"><i class="fas fa-pen-nib text-xl"></i></button>
+            <button onclick="toggleFullscreen()" class="text-slate-400 hover:text-slate-700 transition-colors" title="Fullscreen"><i class="fas fa-expand text-xl"></i></button>
+            <button onclick="toggleLessonNavigator()" class="text-slate-400 hover:text-[var(--accent-blue)] transition-colors" title="Playlist"><i class="fas fa-list-ul text-xl"></i></button>
+        </div>
+    </footer>
+
+    <!-- GAVETAS LATERAIS (DRAWERS) -->
+    <aside id="whiteboard" class="fixed right-0 top-0 h-screen w-[450px] drawer flex flex-col pt-24 z-[5100]">
+        <div class="p-8 border-b border-slate-100 flex justify-between items-center bg-white">
+            <h2 class="font-social text-2xl font-black text-[var(--text-dark)] tracking-tight"><i class="fas fa-pen-fancy text-[var(--accent-blue)] mr-3"></i>Video Scripts</h2>
+            <button onclick="toggleWhiteboard()" class="text-slate-400 hover:text-slate-700"><i class="fas fa-times text-xl"></i></button>
+        </div>
+        <div class="p-4 bg-slate-50 flex flex-wrap gap-2 border-b border-slate-100 font-social">
+            <button onclick="insertTag('[VOCAB]')" class="text-[10px] bg-white border border-slate-200 text-slate-600 px-3 py-1.5 rounded-full hover:bg-[var(--accent-blue)] hover:text-white transition-all font-bold uppercase tracking-widest shadow-sm">Vocab</button>
+            <button onclick="insertTag('[GRAMMAR]')" class="text-[10px] bg-white border border-slate-200 text-slate-600 px-3 py-1.5 rounded-full hover:bg-[var(--accent-pink)] hover:text-white transition-all font-bold uppercase tracking-widest shadow-sm">Grammar</button>
+        </div>
+        <textarea id="wb-text" class="flex-grow bg-[#F8FAFC] text-[var(--text-dark)] p-8 resize-none focus:outline-none font-handwriting text-2xl leading-relaxed" placeholder="Draft your content here..."></textarea>
+    </aside>
+
+    <aside id="lesson-navigator" class="fixed right-0 top-0 h-screen w-80 drawer flex flex-col pt-24 z-[5100]">
+        <div class="p-8 border-b border-slate-100 text-[var(--text-dark)] font-bold uppercase tracking-widest flex justify-between items-center text-sm font-social bg-white">Playlist <button onclick="toggleLessonNavigator()"><i class="fas fa-times text-slate-400 hover:text-slate-700"></i></button></div>
+        <div id="nav-steps-list" class="flex-grow overflow-y-auto p-4 space-y-2 bg-[#F8FAFC] font-social"></div>
+    </aside>
+
+    <aside id="teacher-hud" class="fixed right-0 top-0 h-screen w-[350px] drawer flex flex-col pt-24 z-[5100]">
+        <div class="p-8 border-b border-slate-100 flex justify-between items-center bg-white">
+            <h2 class="font-social text-2xl font-black text-[var(--accent-blue)] tracking-tight uppercase"><i class="fas fa-video mr-2"></i> Director</h2>
+            <button onclick="toggleTeacherHUD()"><i class="fas fa-times text-xl text-slate-400 hover:text-slate-700"></i></button>
+        </div>
+        <div class="flex-grow overflow-y-auto p-8 space-y-8 bg-[#F8FAFC]">
+            <div class="bg-blue-50 p-6 rounded-2xl border border-blue-100 shadow-sm">
+                <p class="text-[10px] font-bold text-[var(--accent-blue)] uppercase tracking-widest mb-3 font-social">Module Goal</p>
+                <p class="text-sm text-[var(--text-muted)] leading-relaxed">Level A1. Teach Daily Routines and Adverbs of Frequency (Always, Usually...). Focus heavily on the 3rd Person singular rule (He/She + S) using a modern Social Media format.</p>
+            </div>
+            <div>
+                <p class="text-[10px] font-bold text-slate-400 uppercase tracking-widest mb-4 font-social">Send Praise</p>
+                <div class="space-y-3 font-social">
+                    <button onclick="triggerPraise('VIRAL!', 'Great speaking.')" class="w-full py-4 bg-white text-[var(--accent-blue)] border border-blue-200 rounded-xl font-bold text-xs hover:bg-[var(--accent-blue)] hover:text-white transition-all tracking-widest shadow-sm uppercase">SEND: BLUE (GOOD)</button>
+                    <button onclick="triggerPraise('TRENDING!', 'Perfect grammar.')" class="w-full py-4 bg-white text-[var(--accent-pink)] border border-pink-200 rounded-xl font-bold text-xs hover:bg-[var(--accent-pink)] hover:text-white transition-all tracking-widest shadow-sm uppercase">SEND: PINK (GREAT)</button>
+                </div>
+            </div>
+        </div>
+    </aside>
+
+    <!-- Overlay de Elogio -->
+    <div id="praise-overlay" class="fixed inset-0 z-[6000] flex items-center justify-center bg-slate-900/60 backdrop-blur-sm opacity-0 pointer-events-none transition-opacity duration-300 p-4">
+        <div id="praise-card" class="social-card p-16 rounded-[3rem] text-center transform scale-50 transition-transform duration-500 border-4">
+            <h2 id="praise-main" class="font-social text-6xl md:text-8xl font-black tracking-tighter uppercase mb-4 drop-shadow-md"></h2>
+            <p id="praise-sub" class="text-xl font-bold tracking-widest uppercase mt-6 opacity-80 text-[var(--text-muted)] font-social"></p>
+        </div>
+    </div>
+
+    <!-- SCRIPT DO MOTOR PRINCIPAL -->
+    <script>
+        // --- ESTADO DO SISTEMA ---
+        let state = { hp: 100, xp: 0, current: 0 };
+        const esc = (s) => s ? s.replace(/'/g, "\\'").replace(/"/g, "&quot;") : "";
+        
+        const TYPES = { COVER: "Intro", WARMUP: "Poll", VOCAB: "Feed", GRAMMAR: "Logic", DRILL: "Quiz", TUNER: "Filter", BUILDER: "Draft", READER: "Stories", SPEAKING: "Live", WRAP: "End" };
+
+        function step(type, title, html) { return { type, title, html }; }
+
+        function updateHUD() {
+            const h = document.getElementById('hp-bar'); if(h) h.style.width = Math.max(0, state.hp) + '%';
+            // XP Max is scaled for ~26 pages
+            const x = document.getElementById('xp-bar'); if(x) x.style.width = Math.min(100, (state.xp / 65) * 100) + '%';
+        }
+
+        function insertTag(tag) { 
+            const text = document.getElementById('wb-text'); 
+            if (text) { text.value += (text.value.length > 0 ? '\n' : '') + tag + ' '; text.focus(); } 
+        }
+
+        // --- TOOLTIP LOGIC (For Slang/Vocab) ---
+        function toggleTooltip(el) {
+            // Remove active class from any other tooltips
+            document.querySelectorAll('.slang-tooltip.active').forEach(tooltip => {
+                if (tooltip !== el) tooltip.classList.remove('active');
+            });
+            
+            el.classList.toggle('active');
+            
+            // Auto-hide after 4 seconds
+            if (el.classList.contains('active')) {
+                setTimeout(() => {
+                    el.classList.remove('active');
+                }, 4000);
+            }
+        }
+
+        // --- TEMPLATES TEMÁTICOS (SOCIAL MEDIA) ---
+        
+        const bGuide = (title, points) => step(TYPES.COVER, title, `
+            <div class="max-w-4xl mx-auto space-y-10 animate-in fade-in py-10">
+                <div class="social-card border-t-8 border-[var(--accent-blue)]">
+                    <p class="text-[var(--accent-blue)] font-bold uppercase tracking-[0.4em] text-[10px] mb-6 flex items-center gap-3 font-social">
+                        <i class="fas fa-video text-lg"></i> WOLF LABS | Content Strategy
+                    </p>
+                    <h2 class="font-social text-4xl md:text-5xl font-black text-[var(--text-dark)] tracking-tight leading-none mb-10 pb-8 border-b border-slate-100 uppercase">${title}</h2>
+                    <div class="space-y-6">
+                        ${points.map(p => `<p class="text-xl text-[var(--text-muted)] font-medium leading-relaxed flex items-start gap-4"><i class="fas fa-heart text-[var(--accent-pink)] text-[16px] mt-1.5 opacity-80"></i> ${p}</p>`).join('')}
+                    </div>
+                </div>
+            </div>
+        `);
+
+        const bSlider = (title, prompt, optA, optB, starter) => step(TYPES.WARMUP, title, `
+            <div class="max-w-4xl mx-auto flex flex-col items-center justify-center min-h-[60vh] text-center space-y-12 animate-in fade-in">
+                <p class="text-[10px] font-bold text-[var(--accent-pink)] uppercase tracking-[0.4em] mb-2 bg-white px-5 py-2 rounded-full border border-pink-100 shadow-sm font-social">Audience Poll</p>
+                <h2 class="font-social text-4xl md:text-5xl font-black text-[var(--text-dark)] tracking-tight leading-tight">${prompt}</h2>
+                
+                <div class="w-full max-w-3xl social-card py-16 flex flex-col items-center mt-8">
+                    <div class="flex justify-between w-full px-8 mb-12 text-5xl">
+                        <span class="opacity-80 hover:opacity-100 hover:text-[var(--accent-blue)] transition-all hover:scale-110 drop-shadow-sm cursor-pointer" title="Morning"><i class="fas fa-sun text-[var(--accent-blue)]"></i></span>
+                        <span class="opacity-80 hover:opacity-100 hover:text-[var(--accent-purple)] transition-all hover:scale-110 drop-shadow-sm cursor-pointer" title="Night"><i class="fas fa-moon text-[var(--accent-purple)]"></i></span>
+                    </div>
+                    <div class="w-full px-12 relative">
+                        <input type="range" min="0" max="100" value="50" class="cute-slider">
+                    </div>
+                    <div class="flex justify-between w-full px-8 mt-12 text-xs font-bold text-slate-400 uppercase tracking-widest font-social">
+                        <span class="text-[var(--accent-blue)]">${optA}</span>
+                        <span class="text-[var(--accent-purple)]">${optB}</span>
+                    </div>
+                </div>
+
+                <div class="follow-up-box w-full max-w-3xl p-8 mt-8 text-left border-l-4 border-[var(--accent-blue)]">
+                    <p class="text-[10px] font-bold text-[var(--accent-blue)] uppercase tracking-widest mb-4 font-social">Direct Message</p>
+                    <p class="text-xl font-bold text-[var(--text-dark)] mb-2">Tell your teacher about your habits.</p>
+                    <p class="text-2xl font-bold text-slate-500 mt-4 font-handwriting">"${starter}"</p>
+                </div>
+            </div>
+        `);
+
+        // Social Media Feed (Replaces Flip Cards) - Updated to Grid Layout
+        function bVlogFeed(title, posts) {
+            const postsHtml = posts.map(p => {
+                // Parse the text for slang tags: [text|meaning]
+                let parsedText = p.text.replace(/\[(.*?)\|(.*?)\]/g, `<span class="slang-tooltip" onclick="toggleTooltip(this)">$1<span class="tooltip-text">$2</span></span>`);
+                
+                return `
+                <div class="vlog-post w-full max-w-[380px] flex flex-col justify-self-center">
+                    <div class="p-4 flex items-center gap-3 border-b border-slate-50">
+                        <div class="w-10 h-10 rounded-full bg-gradient-to-tr from-pink-500 to-orange-400 p-[2px]"><div class="w-full h-full bg-white rounded-full flex items-center justify-center text-slate-400 text-xs"><i class="fas fa-user"></i></div></div>
+                        <div><p class="font-bold text-sm leading-none font-social">@vlogger_jay</p><p class="text-[10px] text-slate-400 font-social uppercase tracking-widest mt-1">${p.time}</p></div>
+                    </div>
+                    <div class="vlog-image text-[var(--accent-blue)]">
+                        <i class="${p.icon} drop-shadow-md"></i>
+                    </div>
+                    <div class="p-6 flex-grow flex flex-col">
+                        <div class="flex gap-4 text-2xl text-slate-300 mb-4">
+                            <i class="fas fa-heart text-[var(--accent-pink)] cursor-pointer"></i>
+                            <i class="far fa-comment cursor-pointer hover:text-slate-500"></i>
+                            <i class="far fa-paper-plane cursor-pointer hover:text-slate-500"></i>
+                        </div>
+                        <p class="font-bold text-sm mb-2 font-social">${p.likes} likes</p>
+                        <p class="text-lg text-slate-700 leading-snug"><span class="font-bold mr-2 text-[var(--text-dark)] font-social">@vlogger_jay</span>${parsedText}</p>
+                    </div>
+                    <div class="bg-blue-50/50 p-6 border-t border-blue-100">
+                       <p class="text-[10px] font-bold text-[var(--accent-blue)] uppercase tracking-widest mb-2 font-social">Your Turn</p>
+                       <p class="text-base font-bold text-slate-800 mb-2 leading-tight">${p.q}</p>
+                       <p class="text-base text-slate-600 font-handwriting text-xl">"${p.starter}"</p>
+                    </div>
+                </div>
+            `}).join('');
+
+            return step(TYPES.VOCAB, title, `
+                <div class="max-w-6xl mx-auto flex flex-col items-center py-10 animate-in fade-in">
+                    <div class="text-center mb-12">
+                        <p class="text-[10px] font-bold text-slate-500 uppercase tracking-[0.4em] mb-4 bg-white inline-block px-5 py-2 rounded-full border border-slate-200 shadow-sm font-social"><i class="fas fa-mobile-alt text-[var(--accent-blue)] mr-2"></i> The Feed</p>
+                        <h2 class="font-social text-5xl font-black text-[var(--text-dark)] tracking-tight mb-4">${title}</h2>
+                        <p class="text-[var(--text-muted)] font-bold text-sm uppercase tracking-widest"><i class="fas fa-mouse-pointer mr-2"></i>Click the dotted words to see their meaning</p>
+                    </div>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-8 w-full max-w-4xl">
+                        ${postsHtml}
+                    </div>
+                </div>
+            `);
+        }
+
+        const bGrammar = (title, rule, examples, tagColor="var(--accent-blue)") => step(TYPES.GRAMMAR, title, `
+            <div class="max-w-5xl mx-auto space-y-10 animate-in fade-in py-10">
+                <div class="text-center space-y-4 mb-16">
+                    <p class="text-[10px] font-bold text-white uppercase tracking-[0.5em] mb-4 inline-block px-5 py-2 rounded-full shadow-sm font-social" style="background-color: ${tagColor}">Grammar Core</p>
+                    <h2 class="font-social text-5xl md:text-6xl font-black text-[var(--text-dark)] tracking-tight">${title}</h2>
+                </div>
+                <div class="social-card mb-12 border-l-8" style="border-left-color: ${tagColor}">
+                    <p class="text-2xl text-[var(--text-dark)] font-medium leading-relaxed">${rule.replace(/\[(.*?)\]/g, `<span style="color: ${tagColor}" class="font-black">$1</span>`)}</p>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-8 mb-12">
+                    ${examples.map(ex => `
+                        <div class="bg-white border border-slate-100 p-10 rounded-[2rem] shadow-sm text-center hover:shadow-md transition-shadow">
+                            <p class="text-[10px] font-bold uppercase text-slate-400 tracking-widest mb-6 font-social">${ex.context}</p>
+                            <p class="text-3xl font-black text-[var(--text-dark)] leading-tight font-social">"${ex.text.replace(/\[(.*?)\]/g, `<span style="color: ${tagColor}">$1</span>`)}"</p>
+                        </div>
+                    `).join('')}
+                </div>
+            </div>
+        `);
+
+        // Adverbs of Frequency specific visual
+        const bFreqGrammar = (title, rule) => step(TYPES.GRAMMAR, title, `
+            <div class="max-w-5xl mx-auto space-y-10 animate-in fade-in py-10">
+                <div class="text-center space-y-4 mb-12">
+                    <p class="text-[10px] font-bold text-white uppercase tracking-[0.5em] mb-4 inline-block px-5 py-2 rounded-full shadow-sm font-social bg-[var(--accent-purple)]">Frequency</p>
+                    <h2 class="font-social text-5xl md:text-6xl font-black text-[var(--text-dark)] tracking-tight">${title}</h2>
+                </div>
+                <div class="social-card mb-12 border-l-8 border-[var(--accent-purple)]">
+                    <p class="text-2xl text-[var(--text-dark)] font-medium leading-relaxed">${rule}</p>
+                </div>
+                
+                <div class="flex flex-col gap-6 w-full max-w-2xl mx-auto">
+                    <!-- 100% -->
+                    <div class="flex items-center gap-6">
+                        <div class="w-20 text-right font-social font-black text-[var(--accent-purple)] text-2xl">100%</div>
+                        <div class="flex-grow freq-bar-bg"><div class="freq-bar-fill bg-[var(--accent-purple)]" style="width: 100%"></div></div>
+                        <div class="w-32 font-social font-bold text-xl text-[var(--text-dark)]">Always</div>
+                    </div>
+                    <!-- 80% -->
+                    <div class="flex items-center gap-6">
+                        <div class="w-20 text-right font-social font-black text-[var(--accent-blue)] text-2xl">80%</div>
+                        <div class="flex-grow freq-bar-bg"><div class="freq-bar-fill bg-[var(--accent-blue)]" style="width: 80%"></div></div>
+                        <div class="w-32 font-social font-bold text-xl text-[var(--text-dark)]">Usually</div>
+                    </div>
+                    <!-- 50% -->
+                    <div class="flex items-center gap-6">
+                        <div class="w-20 text-right font-social font-black text-[var(--accent-pink)] text-2xl">50%</div>
+                        <div class="flex-grow freq-bar-bg"><div class="freq-bar-fill bg-[var(--accent-pink)]" style="width: 50%"></div></div>
+                        <div class="w-32 font-social font-bold text-xl text-[var(--text-dark)]">Sometimes</div>
+                    </div>
+                    <!-- 0% -->
+                    <div class="flex items-center gap-6">
+                        <div class="w-20 text-right font-social font-black text-slate-400 text-2xl">0%</div>
+                        <div class="flex-grow freq-bar-bg"><div class="freq-bar-fill bg-slate-400" style="width: 0%"></div></div>
+                        <div class="w-32 font-social font-bold text-xl text-[var(--text-dark)]">Never</div>
+                    </div>
+                </div>
+            </div>
+        `);
+
+        const bTuner = (id, title, instruction, textAff, textAlt, feedback, tagColor="var(--accent-pink)") => step(TYPES.TUNER, title, `
+            <div class="max-w-4xl mx-auto flex flex-col items-center justify-center min-h-[60vh] text-center space-y-12 animate-in fade-in">
+                <p class="text-[10px] font-bold text-white uppercase tracking-[0.4em] mb-2 px-5 py-2 rounded-full shadow-sm font-social" style="background-color: ${tagColor}">Grammar Filter</p>
+                <h2 class="font-social text-5xl font-black text-[var(--text-dark)] tracking-tight leading-tight">${title}</h2>
+                <p class="text-xl text-[var(--text-muted)] font-bold max-w-2xl">${instruction}</p>
+                
+                <div class="w-full max-w-3xl social-card flex flex-col items-center py-16 border-t-4" style="border-top-color: ${tagColor}">
+                    <div class="flex items-center gap-8 mb-16">
+                        <span class="font-black text-[var(--text-dark)] tracking-widest text-lg w-32 text-right uppercase font-social" id="mode-aff-${id}">Me (I)</span>
+                        <div class="relative inline-block w-24 h-10 align-middle select-none">
+                            <input type="checkbox" id="tuner-switch-${id}" class="tuner-checkbox absolute block w-6 h-6 rounded-full opacity-0 z-10 w-full h-full cursor-pointer" onchange="toggleTuner('${id}', this, '${esc(textAff)}', '${esc(textAlt)}', '${esc(feedback)}', '${tagColor}')">
+                            <label for="tuner-switch-${id}" class="tuner-label block overflow-hidden h-10 rounded-full bg-slate-200 border border-slate-300 cursor-pointer transition-colors duration-300">
+                                <span class="tuner-knob absolute block w-8 h-8 m-1 bg-white rounded-full transition-transform duration-300 ease-in-out shadow-sm"></span>
+                            </label>
+                        </div>
+                        <span class="font-black text-slate-400 tracking-widest text-lg w-32 text-left uppercase font-social" id="mode-alt-${id}">Vlogger (He)</span>
+                    </div>
+
+                    <div class="bg-slate-50 w-full p-10 rounded-[2rem] flex items-center justify-center min-h-[140px] border border-slate-200 shadow-inner">
+                        <p id="tuner-text-${id}" class="text-3xl font-black tracking-wide transition-opacity duration-300 font-social text-[var(--text-dark)] leading-relaxed">${textAff.replace(/\[(.*?)\]/g, `<span style="color: ${tagColor}">$1</span>`)}</p>
+                    </div>
+                    
+                    <div id="tuner-fb-${id}" class="hidden mt-10 font-bold text-xl font-handwriting text-slate-500">
+                        ${feedback}
+                    </div>
+                </div>
+            </div>
+        `);
+
+        function bWordBuilder(id, title, instruction, expectedArr) {
+            const expectedStr = JSON.stringify(expectedArr).replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+            let wordBtns = shuffleArray([...expectedArr]).map(w => `<span class="wb-pill text-xl font-social" onclick="moveWbWord(this, '${esc(w)}', '${id}')">${w}</span>`).join('');
+            return step(TYPES.BUILDER, title, `
+                <div class="max-w-4xl mx-auto w-full flex flex-col items-center py-10 animate-in fade-in" data-expected="${expectedStr}" id="wb-data-${id}">
+                    <p class="text-[10px] font-bold text-[var(--accent-blue)] uppercase tracking-[0.4em] mb-4 bg-blue-50 px-5 py-2 rounded-full border border-blue-100 shadow-sm font-social">Draft Post</p>
+                    <h2 class="font-social text-4xl md:text-5xl font-black text-[var(--text-dark)] tracking-tight mb-8 text-center">${title}</h2>
+                    <p class="text-[var(--text-muted)] font-bold text-xl mb-12 text-center">${instruction}</p>
+                    
+                    <div class="w-full social-card text-center pb-12">
+                        <div class="wb-dropzone text-2xl text-[var(--text-dark)] font-social" id="wb-dropzone-${id}"></div>
+                        <div class="flex justify-center flex-wrap gap-4 mt-12" id="wb-bank-${id}">
+                            ${wordBtns}
+                        </div>
+                        <button onclick="resetWb('${id}')" class="mt-12 text-xs font-bold text-slate-400 hover:text-[var(--accent-pink)] uppercase tracking-widest transition font-social"><i class="fas fa-undo mr-2"></i>Clear Draft</button>
+                    </div>
+                    <div id="wb-fb-${id}" class="hidden mt-8 p-6 bg-[var(--accent-blue)] text-white font-bold font-social text-2xl rounded-full shadow-lg">Post Ready!</div>
+                </div>
+            `);
+        }
+
+        function bMatchMaker(title, instruction, pairs) {
+            let lefts = pairs.map((p, i) => ({text: p.left, id: i, type: 'L'}));
+            let rights = pairs.map((p, i) => ({text: p.right, id: i, type: 'R'}));
+            for (let i = lefts.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [lefts[i], lefts[j]] = [lefts[j], lefts[i]]; }
+            for (let i = rights.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [rights[i], rights[j]] = [rights[j], rights[i]]; }
+
+            const buildNodes = (arr) => arr.map(item => `
+                <div class="bg-white border-2 border-slate-100 rounded-2xl p-5 cursor-pointer transition-all font-bold text-xl text-center text-slate-700 hover:border-[var(--accent-blue)] hover:shadow-md match-node font-social" data-id="${item.id}" data-type="${item.type}" onclick="handleMatch(this)">
+                    ${item.text}
+                </div>
+            `).join('');
+
+            return step(TYPES.DRILL, title, `
+                <div class="max-w-5xl mx-auto w-full flex flex-col items-center py-10 animate-in fade-in">
+                    <p class="text-[10px] font-bold text-[var(--accent-purple)] uppercase tracking-[0.4em] mb-6 font-social bg-purple-50 px-5 py-2 rounded-full border border-purple-100 shadow-sm">Connections</p>
+                    <h2 class="font-social text-5xl font-black text-[var(--text-dark)] tracking-tight mb-8 text-center">${title}</h2>
+                    <p class="text-slate-500 text-lg font-bold mb-12 text-center">${instruction}</p>
+                    
+                    <div class="w-full max-w-4xl grid grid-cols-2 gap-16 relative" id="match-board">
+                        <div class="flex flex-col gap-5" id="match-left">${buildNodes(lefts)}</div>
+                        <div class="flex flex-col gap-5" id="match-right">${buildNodes(rights)}</div>
+                    </div>
+                    <div id="match-hub" class="hidden mt-12 text-white font-social font-black text-2xl bg-[var(--accent-pink)] p-6 rounded-full shadow-lg px-12">Perfect Match!</div>
+                </div>
+            `);
+        }
+
+        // IG Stories Q&A (Reading Comprehension)
+        const bStoriesQA = (id, title, instruction, question, answer, mcqPrompt, options, correctIdx) => step(TYPES.READER, title, `
+            <div class="max-w-5xl mx-auto flex flex-col items-center py-10 animate-in fade-in">
+                <p class="text-[10px] font-bold text-white uppercase tracking-[0.4em] mb-4 bg-[var(--accent-purple)] px-5 py-2 rounded-full shadow-sm font-social"><i class="fas fa-camera mr-2"></i> Q&A Stories</p>
+                <h2 class="font-social text-4xl md:text-5xl font-black text-[var(--text-dark)] tracking-tight uppercase mb-4 text-center">${title}</h2>
+                <p class="text-[var(--text-muted)] mb-10 text-center text-xl font-bold">${instruction}</p>
+                
+                <div class="w-full flex flex-col md:flex-row gap-12 items-center justify-center">
+                    
+                    <!-- STORY MOCKUP -->
+                    <div class="story-wrapper mx-auto">
+                        <div class="story-container w-[280px] sm:w-[300px] h-[500px] sm:h-[533px] p-6">
+                            <div class="absolute top-4 left-4 right-4 flex gap-1 z-20"><div class="h-1 bg-white rounded-full flex-1"></div><div class="h-1 bg-white/40 rounded-full flex-1"></div></div>
+                            
+                            <div class="qa-sticker mt-8">
+                                <div class="qa-header">Ask me a question</div>
+                                <div class="p-5 text-center text-xl font-bold text-slate-800 font-social leading-tight bg-white">${question}</div>
+                            </div>
+                            
+                            <div class="answer-box mt-4 text-white text-center font-social text-lg font-bold px-4 leading-relaxed drop-shadow-md">
+                                ${answer}
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- MCQ AREA -->
+                    <div class="w-full max-w-md bg-white p-8 rounded-[2rem] shadow-xl border border-slate-100">
+                        <p class="font-social text-2xl font-black text-[var(--text-dark)] mb-6 text-center">${mcqPrompt}</p>
+                        <div class="space-y-4" id="opts-story-${id}">
+                            ${options.map((opt, i) => `
+                                <div class="mcq-row locked-check" onclick="handleQuizTrial('story-${id}', this, ${i === correctIdx}, '', '')">
+                                    <div class="w-10 h-10 rounded-full border border-slate-200 bg-slate-50 flex items-center justify-center text-sm font-bold text-slate-400 mr-4 shrink-0">${String.fromCharCode(65 + i)}</div>
+                                    <span class="text-lg font-bold text-[var(--text-dark)] text-left">${opt}</span>
+                                </div>
+                            `).join('')}
+                        </div>
+                        <div id="followup-box-story-${id}" class="hidden mt-6 bg-green-50 px-6 py-4 rounded-xl border border-green-100 font-social font-bold text-green-600 text-center">Correct interpretation!</div>
+                    </div>
+                </div>
+            </div>
+        `);
+
+        // Comment Fixer
+        const bCommentFixer = (title, comments, expectedFixes) => {
+            let expectedFixesCopy = [...expectedFixes]; 
+            let htmlComments = comments.map((c, i) => {
+                let text = c.text.replace(/\[(.*?)\]/g, (match, word) => {
+                    const fixData = expectedFixesCopy.shift();
+                    return `<span class="bug-word" onclick="triggerFixer(this, '${esc(fixData)}')">${word}</span>`;
+                });
+                return `
+                <div class="social-comment">
+                    <div class="w-12 h-12 rounded-full bg-gradient-to-br from-indigo-100 to-purple-100 flex items-center justify-center text-indigo-400 shrink-0 border border-indigo-200"><i class="fas fa-user"></i></div>
+                    <div class="flex-grow">
+                        <p class="font-bold text-sm text-slate-500 font-social">@${c.user} <span class="font-normal text-xs text-slate-400 ml-2">2h</span></p>
+                        <p class="text-xl mt-1 text-slate-800 leading-snug">${text}</p>
+                    </div>
+                </div>`;
+            }).join('');
+
+            return step(TYPES.DRILL, title, `
+                <div class="max-w-4xl mx-auto w-full flex flex-col items-center py-10 animate-in fade-in">
+                    <p class="text-[10px] font-bold text-[var(--accent-pink)] uppercase tracking-[0.4em] mb-4 bg-pink-50 px-5 py-2 rounded-full border border-pink-100 shadow-sm font-social animate-pulse">Grammar Trolls</p>
+                    <h2 class="font-social text-4xl md:text-5xl font-black text-[var(--text-dark)] tracking-tight mb-8 text-center">${title}</h2>
+                    <p class="text-slate-500 text-xl mb-10 text-center font-bold">Your fans need some grammar help. Click the <span class="text-[var(--accent-pink)] bg-pink-50 px-2 py-1 rounded-md">pink words</span> to fix their comments.</p>
+                    
+                    <div class="w-full relative pb-24" id="comment-container">
+                        ${htmlComments}
+                        
+                        <div id="fix-panel" class="fixed bottom-0 left-0 w-full bg-white border-t border-slate-200 p-6 transform translate-y-full transition-transform duration-300 flex items-center gap-4 z-50 shadow-[0_-10px_30px_rgba(0,0,0,0.05)] justify-center">
+                            <div class="w-full max-w-4xl flex items-center gap-4">
+                                <span class="text-[var(--accent-blue)] font-bold text-sm uppercase tracking-widest font-social shrink-0">Reply:</span>
+                                <input type="text" id="fix-input" class="bg-slate-50 text-[var(--text-dark)] border border-slate-200 rounded-full px-6 py-3 flex-1 text-xl focus:outline-none focus:border-[var(--accent-blue)] font-bold" autocomplete="off" placeholder="Type correction here...">
+                                <button onclick="submitFixer()" class="btn-blue px-8 py-3 text-sm shrink-0">Post</button>
+                            </div>
+                        </div>
+                    </div>
+                    <div id="fixer-hub" class="hidden mt-4 text-white font-social font-black text-2xl bg-[var(--accent-blue)] px-8 py-4 rounded-full shadow-md">All comments moderated!</div>
+                </div>
+            `);
+        }
+
+        const bBamboozle = (title, statement1, statement2) => step(TYPES.DRILL, title, `
+            <div class="max-w-5xl mx-auto w-full flex flex-col items-center py-10 animate-in fade-in">
+                <p class="text-[10px] font-bold text-[var(--accent-purple)] uppercase tracking-[0.4em] mb-6 border border-purple-200 px-5 py-2 rounded-full bg-purple-50 shadow-sm font-social">Fact or Fake?</p>
+                <h2 class="font-social text-5xl font-black text-[var(--text-dark)] tracking-tight mb-16 text-center">${title}</h2>
+                
+                <div id="bamb-q1" class="w-full max-w-4xl social-card text-center mb-8 border-t-4 border-[var(--accent-blue)]">
+                    <p class="text-4xl font-black text-[var(--text-dark)] leading-relaxed font-social mb-12">${statement1.text.replace(/\[(.*?)\]/g, '<span class="text-[var(--accent-blue)]">$1</span>')}</p>
+                    <div class="flex gap-6 justify-center">
+                        <button class="btn-blue px-12 py-5 text-lg" onclick="checkBamb(1, ${statement1.isTrue})">TRUE (FACT)</button>
+                        <button class="btn-outline px-12 py-5 text-lg" onclick="checkBamb(1, ${!statement1.isTrue})">FALSE (FAKE)</button>
+                    </div>
+                </div>
+                
+                <div id="bamb-q2" class="hidden w-full max-w-4xl social-card text-center mb-8 border-t-4 border-[var(--accent-pink)]">
+                    <p class="text-4xl font-black text-[var(--text-dark)] leading-relaxed font-social mb-12">${statement2.text.replace(/\[(.*?)\]/g, '<span class="text-[var(--accent-pink)]">$1</span>')}</p>
+                    <div class="flex gap-6 justify-center">
+                        <button class="btn-pink px-12 py-5 text-lg" onclick="checkBamb(2, ${statement2.isTrue})">TRUE (FACT)</button>
+                        <button class="btn-outline px-12 py-5 text-lg" style="border-color: var(--accent-pink); color: var(--accent-pink)" onclick="checkBamb(2, ${!statement2.isTrue})">FALSE (FAKE)</button>
+                    </div>
+                </div>
+                
+                <div id="bamb-fb" class="hidden mt-8 p-6 bg-[var(--accent-purple)] text-white font-black text-3xl font-social text-center rounded-full shadow-lg px-12">Perfect score!</div>
+            </div>
+        `);
+
+        const bRoleplay = (title, prompt, hint) => step(TYPES.SPEAKING, title, `
+            <div class="max-w-4xl mx-auto w-full flex flex-col items-center justify-center min-h-[60vh] text-center animate-in fade-in py-10 relative">
+                <div class="w-32 h-32 bg-white border border-slate-100 rounded-full flex items-center justify-center mb-8 shadow-xl"><i class="fas fa-microphone-alt text-6xl text-[var(--accent-purple)]"></i></div>
+                <p class="text-[10px] font-bold text-white uppercase tracking-[0.4em] mb-4 bg-[var(--accent-purple)] px-5 py-2 rounded-full shadow-sm font-social">Podcast Live</p>
+                <h2 class="font-social text-5xl md:text-6xl font-black tracking-tight text-[var(--text-dark)] leading-tight mb-12">${prompt}</h2>
+                
+                <div class="w-full social-card text-left">
+                    <div class="flex justify-between items-center cursor-pointer" onclick="toggleStarter(this)">
+                        <div class="flex items-center gap-4">
+                            <i class="fas fa-lightbulb text-[var(--accent-blue)] text-3xl"></i>
+                            <span class="font-bold text-[var(--text-dark)] tracking-widest uppercase text-xl font-social">Show Script (Click)</span>
+                        </div>
+                        <i class="fas fa-chevron-down text-slate-400"></i>
+                    </div>
+                    <div class="starter-content text-left">
+                        <div class="bg-slate-50 p-8 rounded-2xl border-l-4 border-[var(--accent-blue)] mt-6 shadow-inner">
+                            <p class="text-3xl font-bold text-slate-700 leading-relaxed font-handwriting">"${hint}"</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        `);
+
+        const bWrap = () => step(TYPES.WRAP, "Vlog Uploaded", `
+            <div class="text-center max-w-3xl mx-auto flex flex-col items-center justify-center min-h-[60vh] animate-in fade-in">
+                <div class="w-48 h-48 rounded-[3rem] bg-[var(--accent-blue)] mx-auto flex items-center justify-center text-7xl text-white mb-12 shadow-2xl border-4 border-white">
+                    <i class="fas fa-check-circle"></i>
+                </div>
+                <h1 class="font-social text-6xl md:text-8xl font-black text-[var(--text-dark)] tracking-tighter mb-6 uppercase">Went Viral!</h1>
+                <p class="text-3xl text-[var(--text-muted)] mb-16 font-bold font-handwriting">You mastered daily routines and frequency.</p>
+                <button onclick="goHome()" class="btn-blue px-14 py-5 text-xl">Sign Out</button>
+            </div>
+        `);
+
+        // --- LESSON DATA (26 STEPS) ---
+        const lessonData = [
+            bGuide("The Daily Vlog", [
+                "Level: A1.", 
+                "Focus: Daily Routine Verbs.",
+                "Grammar: Adverbs of Frequency (Always, Usually...).",
+                "Goal: Master the Present Simple (I go vs He goes)."
+            ]),
+            
+            bSlider("Audience Poll", "Are you productive in the morning or at night?", "🌅 Early Bird", "🦉 Night Owl", "I am very productive in the..."),
+
+            bVlogFeed("Morning Routine", [
+                {icon: "fas fa-bed", time: "7:00 AM", likes: "12k", text: " [Time to start the day!|Wake up and begin!] ☀️", q: "What time do you wake up?", starter: "I usually wake up at..."},
+                {icon: "fas fa-coffee", time: "8:00 AM", likes: "15k", text: " [Fuel for the grind|Energy for hard work]. ☕", q: "Do you have a big breakfast?", starter: "Yes, I eat... / No, I only have..."}
+            ]),
+
+            bVlogFeed("The Hustle", [
+                {icon: "fas fa-car", time: "9:00 AM", likes: "8k", text: " [Traffic is crazy|There are too many cars] today. 🚗", q: "How do you commute to work/school?", starter: "I commute by (car/bus/subway)."},
+                {icon: "fas fa-laptop", time: "11:00 AM", likes: "10k", text: " [Deep work mode|Working very hard without distractions]. 💻", q: "Do you work or study?", starter: "I work as a... / I study..."}
+            ]),
+
+            bVlogFeed("Evening Grind", [
+                {icon: "fas fa-dumbbell", time: "6:00 PM", likes: "20k", text: " [No excuses!|Don't be lazy!] 🏋️‍♂️", q: "Do you workout every day?", starter: "Yes, I always go. / No, I sometimes go."},
+                {icon: "fas fa-moon", time: "11:00 PM", likes: "14k", text: " Goodnight team! 🌙", q: "What time do you usually sleep?", starter: "I usually sleep at..."}
+            ]),
+
+            bFreqGrammar("How Often?", "To say how often you do something, we use Adverbs of Frequency. They go BEFORE the main verb."),
+
+            bGrammar("Adverb Position", "The Adverb of Frequency goes between the Person (I) and the Action (Verb).", [
+                {context: "Subject + Adverb + Verb", text: "I [always] wake up early."},
+                {context: "Subject + Adverb + Verb", text: "I [never] go to the gym."}
+            ], "var(--accent-purple)"),
+
+            bWordBuilder("wb1", "Draft Your Post", "Build a sentence about your morning.", ["I", "always", "have", "breakfast", "at", "home", "."]),
+            
+            bWordBuilder("wb2", "Draft Your Post II", "Build a sentence about commuting.", ["I", "usually", "commute", "by", "bus", "."]),
+
+            bGrammar("The Vlogger Rule", "When we talk about ANOTHER person (He, She, It), the verb changes! We add an [S] or [ES] to the action.", [
+                {context: "Me (1st Person)", text: "I [wake] up."},
+                {context: "The Vlogger (3rd Person)", text: "He [wakes] up."}
+            ], "var(--accent-pink)"),
+
+            bTuner("tun1", "POV Filter", "Change the perspective from YOU to HIM.", "I [wake] up at 7.", "He [wakes] up at 7.", "Notice: wake -> wakes", "var(--accent-pink)"),
+            
+            bTuner("tun2", "POV Filter II", "Change the perspective from YOU to HER.", "I [go] to work.", "She [goes] to work.", "Notice: go -> goes (verbs ending in 'o' take 'es')", "var(--accent-pink)"),
+
+            bTuner("tun3", "POV Filter III", "Change the perspective from YOU to HIM.", "I [have] a big breakfast.", "He [has] a big breakfast.", "Notice: Have is irregular -> Has", "var(--accent-pink)"),
+
+            bWordBuilder("wb3", "Draft About Him", "Build a sentence about the Vlogger's routine.", ["He", "always", "has", "breakfast", "early", "."]),
+
+            bMatchMaker("Routine Match", "Match the Subject to the correct Verb form.", [
+                {left: "I usually", right: "go"},
+                {left: "He always", right: "goes"},
+                {left: "They never", right: "have"},
+                {left: "She sometimes", right: "has"}
+            ]),
+
+            bBamboozle("Fact or Fake", 
+                {text: "'I always goes to work' is correct.", isTrue: false}, 
+                {text: "Adverbs of frequency go BEFORE the main verb (I always eat).", isTrue: true}
+            ),
+
+            bBamboozle("Fact or Fake II", 
+                {text: "'She has a car' is correct.", isTrue: true}, 
+                {text: "'Sometimes' means 100% of the time.", isTrue: false}
+            ),
+
+            bStoriesQA("qa1", "Instagram Q&A", "Read the Vlogger's story reply.", 
+                "Do you workout every day? 💪", 
+                "I wish! I usually go to the gym on Mondays and Wednesdays. I never go on the weekend.",
+                "How often does the Vlogger go to the gym?",
+                ["Always (every day)", "Usually (twice a week)", "Never"], 1
+            ),
+
+            bStoriesQA("qa2", "Instagram Q&A II", "Read the Vlogger's story reply.", 
+                "What is your secret to waking up early? ⏰", 
+                "Coffee! I always drink a large coffee at 7 AM. Then I check my emails.",
+                "What does he do after drinking coffee?",
+                ["He goes to sleep.", "He checks his emails.", "He has breakfast."], 1
+            ),
+
+            bGrammar("The Hater Rule (Negative)", "To make a negative sentence for He/She/It, we use [doesn't]. When you use doesn't, the verb RELAXES (loses the S).", [
+                {context: "Affirmative (Has S)", text: "He [wakes] up early."},
+                {context: "Negative (No S!)", text: "He [doesn't wake] up early."}
+            ], "var(--text-dark)"),
+
+            bTuner("tun4", "Negative Filter", "Change the sentence to negative.", "She [goes] to the gym.", "She [doesn't go] to the gym.", "Notice: doesn't go (verb relaxes!)", "var(--text-dark)"),
+
+            bCommentFixer("Moderate Comments", [
+                {user: "fanboy99", text: "OMG! He always [wake] up so early!"},
+                {user: "daily_vlogs", text: "She never [go] to that restaurant anymore."}
+            ], ["wakes", "goes"]),
+
+            bCommentFixer("Moderate Comments II", [
+                {user: "hater_123", text: "He doesn't [works] hard at all."},
+                {user: "superfan", text: "No! He [have] a very busy routine!"}
+            ], ["work", "has"]),
+
+            bRoleplay("The Podcast", "You are the famous Vlogger. Your teacher is the podcast host interviewing you.", "> Host: 'Welcome! Tell us, what time do you usually wake up? Do you always go to the gym?' | > You: 'I usually wake up at... I sometimes...'"),
+            
+            bWrap()
+        ];
+
+        // --- RUNTIME LOGIC ---
+        function toggleElementClass(id, action, className) {
+            const el = document.getElementById(id);
+            if (el) {
+                if (action === 'add') el.classList.add(className);
+                else if (action === 'remove') el.classList.remove(className);
+            }
+        }
+
+        function startMission() {
+            toggleElementClass('dashboard', 'add', 'hidden'); toggleElementClass('dashboard', 'remove', 'flex');
+            toggleElementClass('hud-top', 'remove', 'hidden'); toggleElementClass('hud-top', 'add', 'flex');
+            toggleElementClass('mission-arena', 'remove', 'hidden'); toggleElementClass('mission-arena', 'add', 'flex');
+            toggleElementClass('nav-console', 'remove', 'hidden'); toggleElementClass('nav-console', 'add', 'flex');
+            buildLessonNavigator(); renderStep();
+        }
+
+        function goHome() {
+            toggleElementClass('dashboard', 'remove', 'hidden'); toggleElementClass('dashboard', 'add', 'flex');
+            toggleElementClass('hud-top', 'add', 'hidden'); toggleElementClass('hud-top', 'remove', 'flex');
+            toggleElementClass('mission-arena', 'add', 'hidden'); toggleElementClass('mission-arena', 'remove', 'flex');
+            toggleElementClass('nav-console', 'add', 'hidden'); toggleElementClass('nav-console', 'remove', 'flex');
+            state.current = 0; updateHUD();
+            document.getElementById('lesson-navigator')?.classList.remove('active');
+            document.getElementById('teacher-hud')?.classList.remove('active');
+            document.getElementById('whiteboard')?.classList.remove('active');
+        }
+
+        function renderStep() {
+            if (!lessonData || !lessonData[state.current]) return;
+            const step = lessonData[state.current];
+            const sCount = document.getElementById('console-counter'); if(sCount) sCount.innerText = `POST ${String(state.current + 1).padStart(2, '0')}/${lessonData.length}`;
+            const content = document.getElementById('mission-content'); if(content) content.innerHTML = `<div class="w-full max-w-7xl mx-auto">${step.html}</div>`;
+            updateHUD();
+            
+            const navList = document.getElementById('nav-steps-list');
+            if (navList) {
+                Array.from(navList.children).forEach((btn, i) => {
+                    if(i === state.current) { btn.classList.add('bg-white', 'text-[var(--accent-blue)]', 'border-l-4', 'border-[var(--accent-blue)]', 'shadow-sm'); btn.classList.remove('text-slate-500'); } 
+                    else { btn.classList.remove('bg-white', 'text-[var(--accent-blue)]', 'border-l-4', 'border-[var(--accent-blue)]', 'shadow-sm'); btn.classList.add('text-slate-500'); }
+                });
+            }
+            if (step.type === TYPES.BUILDER) setTimeout(setupWb, 100);
+        }
+
+        function nextStep() { if (state.current < lessonData.length - 1) { state.current++; renderStep(); } else { goHome(); } }
+        function prevStep() { if (state.current > 0) { state.current--; renderStep(); } }
+        
+        function toggleLessonNavigator() { document.getElementById('lesson-navigator').classList.toggle('active'); document.getElementById('teacher-hud')?.classList.remove('active'); document.getElementById('whiteboard')?.classList.remove('active');}
+        function toggleTeacherHUD() { document.getElementById('teacher-hud').classList.toggle('active'); document.getElementById('lesson-navigator')?.classList.remove('active'); document.getElementById('whiteboard')?.classList.remove('active');}
+        function toggleWhiteboard() { document.getElementById('whiteboard').classList.toggle('active'); document.getElementById('lesson-navigator')?.classList.remove('active'); document.getElementById('teacher-hud')?.classList.remove('active');}
+
+        function toggleFullscreen() {
+            if (!document.fullscreenElement) { document.documentElement.requestFullscreen().catch(err => console.log(err)); } 
+            else { if (document.exitFullscreen) document.exitFullscreen(); }
+        }
+
+        function toggleStarter(btn) {
+            const content = btn.nextElementSibling;
+            if (content.classList.contains('open')) { content.classList.remove('open'); } else { content.classList.add('open'); }
+        }
+
+        // --- MINIGAMES ---
+
+        function handleQuizTrial(id, row, isCorrect, followup, starter) {
+            if(row.classList.contains('locked-check')) {
+                const parent = row.parentElement; 
+                Array.from(parent.children).forEach(child => { child.onclick = null; child.classList.add('opacity-40', 'cursor-default'); child.classList.remove('locked-check');});
+                row.classList.remove('opacity-40'); 
+                
+                if(isCorrect) {
+                    row.classList.add('correct'); state.xp += 3; updateHUD(); shootConfetti();
+                    const fBox = document.getElementById(`followup-box-${id}`); if(fBox) fBox.classList.remove('hidden');
+                } else { row.classList.add('wrong'); state.hp -= 10; updateHUD(); }
+            }
+        }
+
+        function toggleTuner(id, checkbox, textAff, textAlt, feedback, tagColor) {
+            const textEl = document.getElementById(`tuner-text-${id}`);
+            const aff = document.getElementById(`mode-aff-${id}`);
+            const alt = document.getElementById(`mode-alt-${id}`);
+            textEl.style.opacity = 0;
+            setTimeout(() => {
+                if(checkbox.checked) {
+                    aff.classList.replace('text-[var(--text-dark)]', 'text-slate-400'); alt.classList.replace('text-slate-400', 'text-[var(--text-dark)]');
+                    textEl.innerHTML = textAlt.replace(/\[(.*?)\]/g, `<span style="color: ${tagColor}">$1</span>`); 
+                    document.getElementById(`tuner-fb-${id}`).classList.remove('hidden');
+                } else {
+                    aff.classList.replace('text-slate-400', 'text-[var(--text-dark)]'); alt.classList.replace('text-[var(--text-dark)]', 'text-slate-400');
+                    textEl.innerHTML = textAff.replace(/\[(.*?)\]/g, `<span style="color: ${tagColor}">$1</span>`); 
+                    document.getElementById(`tuner-fb-${id}`).classList.add('hidden');
+                }
+                textEl.style.opacity = 1;
+            }, 200);
+        }
+
+        let activeBug = null; let expectedFix = "";
+        function triggerFixer(el, answer) {
+            if(el.classList.contains('bug-fixed')) return;
+            activeBug = el; expectedFix = answer;
+            const panel = document.getElementById('fix-panel'); panel.classList.remove('translate-y-full');
+            document.getElementById('fix-input').value = ''; document.getElementById('fix-input').focus();
+        }
+        function submitFixer() {
+            const input = document.getElementById('fix-input').value.trim().toLowerCase();
+            const panel = document.getElementById('fix-panel');
+            if(input === expectedFix.toLowerCase()) {
+                activeBug.innerText = expectedFix; activeBug.classList.remove('bug-word'); activeBug.classList.add('bug-fixed');
+                panel.classList.add('translate-y-full');
+                const container = document.getElementById('comment-container');
+                const remaining = container.querySelectorAll('.bug-word').length;
+                if(remaining === 0) { shootConfetti(); state.xp += 5; updateHUD(); document.getElementById('fixer-hub').classList.remove('hidden');}
+            } else {
+                const inputEl = document.getElementById('fix-input'); inputEl.classList.add('shake', 'border-[var(--accent-pink)]');
+                state.hp -= 10; updateHUD();
+                setTimeout(() => inputEl.classList.remove('shake', 'border-[var(--accent-pink)]'), 400);
+            }
+        }
+        document.getElementById('fix-input')?.addEventListener('keypress', (e) => { if (e.key === 'Enter') submitFixer(); });
+
+        let wbState = {};
+        function setupWb() {
+            document.querySelectorAll('[id^="wb-data-"]').forEach(el => {
+                const id = el.id.replace('wb-data-', '');
+                const expectedData = el.getAttribute('data-expected');
+                wbState[id] = { current: [], expected: JSON.parse(expectedData) };
+            });
+        }
+        function moveWbWord(pill, word, id) {
+            if(pill.classList.contains('used')) return;
+            if(!wbState[id]) return;
+            wbState[id].current.push(word); pill.classList.add('used');
+            const dz = document.getElementById(`wb-dropzone-${id}`);
+            const newPill = document.createElement('span'); newPill.className = 'pill-in-zone'; newPill.innerText = word; dz.appendChild(newPill);
+            if(wbState[id].current.length === wbState[id].expected.length) {
+                let win = wbState[id].current.every((val, index) => val === wbState[id].expected[index]);
+                if(win) { document.getElementById(`wb-fb-${id}`).classList.remove('hidden'); updateHUD(); shootConfetti(); }
+                else { dz.classList.add('shake', 'border-[var(--accent-pink)]'); setTimeout(() => dz.classList.remove('shake', 'border-[var(--accent-pink)]'), 400); }
+            }
+        }
+        function resetWb(id) {
+            if(!wbState[id]) return;
+            wbState[id].current = []; document.getElementById(`wb-dropzone-${id}`).innerHTML = ''; document.getElementById(`wb-fb-${id}`).classList.add('hidden');
+            document.getElementById(`wb-bank-${id}`).querySelectorAll('.wb-pill').forEach(p => p.classList.remove('used'));
+        }
+
+        let activeMatch = null; let matchesMatched = 0;
+        function handleMatch(node) {
+            if (node.classList.contains('matched')) return;
+            if (!activeMatch) {
+                activeMatch = node; node.classList.add('bg-blue-50', 'border-[var(--accent-blue)]', 'text-[var(--accent-blue)]');
+            } else {
+                if (activeMatch.dataset.type !== node.dataset.type && activeMatch.dataset.id === node.dataset.id) {
+                    activeMatch.classList.remove('bg-blue-50', 'border-[var(--accent-blue)]', 'text-[var(--accent-blue)]');
+                    activeMatch.classList.add('matched', 'bg-pink-50', 'border-[var(--accent-pink)]', 'text-[var(--accent-pink)]', 'opacity-50'); 
+                    node.classList.add('matched', 'bg-pink-50', 'border-[var(--accent-pink)]', 'text-[var(--accent-pink)]', 'opacity-50');
+                    activeMatch = null; matchesMatched++; state.xp += 2; updateHUD();
+                    const totalPairs = document.getElementById('match-board').children[0].children.length;
+                    if(matchesMatched === totalPairs) { document.getElementById('match-hub').classList.remove('hidden'); shootConfetti(); matchesMatched = 0; }
+                } else {
+                    activeMatch.classList.remove('bg-blue-50');
+                    activeMatch.classList.add('shake', 'border-[var(--accent-pink)]', 'text-[var(--accent-pink)]'); 
+                    node.classList.add('shake', 'border-[var(--accent-pink)]', 'text-[var(--accent-pink)]');
+                    state.hp -= 10; updateHUD();
+                    setTimeout(() => { 
+                        activeMatch.classList.remove('shake', 'border-[var(--accent-pink)]', 'text-[var(--accent-pink)]', 'border-[var(--accent-blue)]', 'text-[var(--accent-blue)]'); 
+                        node.classList.remove('shake', 'border-[var(--accent-pink)]', 'text-[var(--accent-pink)]'); 
+                        activeMatch = null; 
+                    }, 400);
+                }
+            }
+        }
+
+        function checkBamb(q, isCorrect) {
+            const container = document.getElementById(`bamb-q${q}`);
+            if(isCorrect) {
+                container.classList.add('hidden');
+                if(q === 1) document.getElementById('bamb-q2').classList.remove('hidden');
+                else { document.getElementById('bamb-fb').classList.remove('hidden'); shootConfetti(); }
+            } else {
+                container.classList.add('shake', 'border-4', 'border-[var(--accent-pink)]');
+                setTimeout(() => container.classList.remove('shake', 'border-4', 'border-[var(--accent-pink)]'), 400);
+            }
+        }
+
+        function shuffleArray(array) {
+            let curId = array.length;
+            while (0 !== curId) {
+                let randId = Math.floor(Math.random() * curId); curId -= 1;
+                let tmp = array[curId]; array[curId] = array[randId]; array[randId] = tmp;
+            }
+            return array;
+        }
+
+        function buildLessonNavigator() {
+            const list = document.getElementById('nav-steps-list'); if (!list) return;
+            list.innerHTML = '';
+            lessonData.forEach((step, i) => {
+                const btn = document.createElement('button');
+                btn.className = `w-full text-left p-3 rounded-2xl flex items-center gap-3 transition-all font-social text-sm ${i === state.current ? 'bg-white text-[var(--accent-blue)] font-bold border-l-4 border-[var(--accent-blue)] shadow-sm' : 'text-slate-500 hover:bg-white/50'}`;
+                btn.innerHTML = `<span class="w-6 opacity-50 font-bold">${i+1}</span><div class="flex flex-col truncate"><span class="truncate">${step.title}</span></div>`;
+                btn.onclick = () => { state.current = i; renderStep(); toggleLessonNavigator(); };
+                list.appendChild(btn);
+            });
+        }
+
+        function triggerPraise(main, sub) {
+            document.getElementById('teacher-hud')?.classList.remove('active'); 
+            const overlay = document.getElementById('praise-overlay'); const card = document.getElementById('praise-card');
+            
+            if(main === 'VIRAL!') {
+                card.className = "social-card p-16 rounded-[3rem] text-center transform scale-50 transition-transform duration-500 border-b-8 border-[var(--accent-blue)] shadow-2xl bg-white";
+                document.getElementById('praise-main').className = "font-social text-6xl md:text-8xl font-black tracking-tighter uppercase mb-4 text-[var(--accent-blue)] drop-shadow-sm";
+            } else {
+                card.className = "social-card p-16 rounded-[3rem] text-center transform scale-50 transition-transform duration-500 border-b-8 border-[var(--accent-pink)] shadow-2xl bg-white";
+                document.getElementById('praise-main').className = "font-social text-6xl md:text-8xl font-black tracking-tighter uppercase mb-4 text-[var(--accent-pink)] drop-shadow-sm";
+            }
+            
+            document.getElementById('praise-main').innerText = main; document.getElementById('praise-sub').innerText = sub;
+            overlay.classList.remove('opacity-0', 'pointer-events-none');
+            setTimeout(() => card.classList.replace('scale-50', 'scale-100'), 50); shootConfetti();
+            setTimeout(() => { card.classList.replace('scale-100', 'scale-50'); overlay.classList.add('opacity-0', 'pointer-events-none'); }, 2500);
+        }
+
+        function shootConfetti() {
+            const cCanvas = document.getElementById('confetti-canvas'); const cCtx = cCanvas.getContext('2d');
+            cCanvas.width = window.innerWidth; cCanvas.height = window.innerHeight;
+            const pieces = []; const colors = ['#3B82F6', '#EC4899', '#8B5CF6', '#FDE047'];
+            for(let i=0; i<60; i++) pieces.push({ x: cCanvas.width/2, y: cCanvas.height/2+100, vx: (Math.random()-0.5)*20, vy: (Math.random()-1)*20-5, size: Math.random()*10+5, color: colors[Math.floor(Math.random()*colors.length)], rot: Math.random()*360, rotSpeed: (Math.random()-0.5)*10 });
+            let animationId;
+            function animateC() {
+                cCtx.clearRect(0, 0, cCanvas.width, cCanvas.height); let active = false;
+                pieces.forEach(p => {
+                    p.x += p.vx; p.y += p.vy; p.vy += 0.5; p.rot += p.rotSpeed; if(p.y < cCanvas.height) active = true;
+                    cCtx.save(); cCtx.translate(p.x, p.y); cCtx.rotate(p.rot*Math.PI/180); cCtx.fillStyle = p.color; 
+                    // Circular and soft confetti
+                    cCtx.beginPath(); cCtx.arc(0, 0, p.size/2, 0, Math.PI*2); cCtx.fill(); cCtx.restore();
+                });
+                if(active) animationId = requestAnimationFrame(animateC); else cCtx.clearRect(0, 0, cCanvas.width, cCanvas.height);
+            }
+            animateC();
+        }
+        
+        window.onload = () => { updateHUD(); buildLessonNavigator(); goHome(); };
+    </script>
+</body>
+</html>
